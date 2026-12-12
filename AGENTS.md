@@ -1,23 +1,9 @@
-# AGENTS.md
+# wtcp
 
-This repository contains `wtcp`, a small shell utility for copying files/directories from the main Git worktree into the current worktree.
+Keep both `bin/wtcp` and `test/test_wtcp.sh` compatible with macOS Bash 3.2. Keep explicit dependency checks for `git` and `rsync`.
 
-## Basics
-
-- Main script: `bin/wtcp`
-- Tests: `test/test_wtcp.sh`
-- Test command: `make test`
-
-## Bash Compatibility
-
-- `bin/wtcp` is compatible with macOS default `/bin/bash` 3.2.
-- `test/test_wtcp.sh` is also compatible with macOS default `/bin/bash` 3.2.
-
-## Development Notes
-
-- Keep script changes POSIX/Bash-3.2-friendly unless there is a strong reason not to.
-- Prefer explicit checks for `git` and `rsync` availability.
-- For path handling, reject absolute paths and `..` path segments.
+- Reject absolute paths and `..` path segments. A dry run must leave the destination unchanged. Overwriting requires `--force`.
+- Cover behavior changes in `test/test_wtcp.sh` and run `make test`. On macOS, use `PATH="/bin:$PATH" make test` to exercise the system Bash even when Homebrew Bash is installed.
 
 ## Release Process
 
